@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TSAT-English (M1–M3) — Hybrid Form A • Interactive Practice</title>
+<style>
+  :root{
+    --ink:#1f2937;           /* gray-800 */
+    --muted:#6b7280;         /* gray-500 */
+    --bg:#fffdfb;
+    --card:#ffffff;
+    --accent:#0d6efd;        /* vivid blue */
+    --accent-2:#22c55e;      /* green */
+    --accent-3:#f59e0b;      /* amber */
+    --danger:#ef4444;        /* red */
+    --soft:#e6f0ff;          /* light blue wash */
+  }
+  html,body{height:100%}
+  body{
+    margin:0;background:linear-gradient(180deg,#fdfcff 0%, #fefefe 50%, #fffefc 100%);
+    font-family:"Times New Roman","Times","Nimbus Roman No9 L","Th Sarabun New","Sarabun","Noto Serif Thai",serif;
+    color:var(--ink); line-height:1.45;
+  }
+  .wrap{max-width:1100px;margin:24px auto;padding:0 16px 64px;}
+  .hero{
+    background: radial-gradient(1200px 400px at 20% -10%, #e9f2ff, transparent 60%),
+                radial-gradient(800px 300px at 110% 0%, #fef3c7, transparent 60%),
+                linear-gradient(90deg, #e6f0ff, #fff7ed);
+    border:2px solid #dbeafe;
+    padding:18px 18px 14px;border-radius:18px;color:#0b2955;
+    box-shadow:0 8px 24px rgba(13,110,253,.08);
+  }
+  .title{margin:0;font-size:28px;letter-spacing:.2px}
+  .subtitle{margin:6px 0 0;font-size:16px;color:#0b2955}
+  .meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;color:#0b2955}
+  .meta span{background:#ffffffa8;border:1px solid #bfdbfe;padding:4px 8px;border-radius:999px;font-size:13px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+  .card{
+    background:var(--card);border:1px solid #e5e7eb;border-radius:16px;padding:16px;
+    box-shadow:0 6px 18px rgba(2, 132, 199, .06);
+  }
+  .badge{display:inline-block;background:var(--soft);color:#0b2955;border:1px solid #bfdbfe;border-radius:999px;padding:2px 8px;font-size:12px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  label.small{font-size:14px;color:var(--muted)}
+  input[type="text"], input[type="number"], select, textarea{
+    width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;
+    font-family:inherit;font-size:16px
+  }
+  textarea{min-height:80px}
+  .btn{
+    appearance:none;border:0;border-radius:12px;padding:10px 16px;font-weight:bold;cursor:pointer;
+    transition:.15s transform ease, .2s box-shadow ease; font-family:inherit
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .btn-accent{background:var(--accent);color:#fff;box-shadow:0 8px 18px rgba(13,110,253,.25)}
+  .btn-ghost{background:#ffffff;border:1px solid #cfd7ff;color:#0d2a6b}
+  .btn-danger{background:var(--danger);color:#fff}
+  .btn-print{background:var(--accent-2);color:#fff}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .timer{
+    display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px dashed #93c5fd;border-radius:14px;background:#f0f7ff
+  }
+  .timer b{font-size:18px}
+  .progress{
+    height:10px;background:#eef2ff;border-radius:999px;overflow:hidden
+  }
+  .bar{height:100%;background:linear-gradient(90deg,#60a5fa,#22c55e);width:0%}
+  nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  nav.tabs button{
+    background:#fff;border:1px solid #dbeafe;border-radius:999px;padding:8px 12px;cursor:pointer;color:#0d2a6b}
+  nav.tabs button.active{background:#0d6efd;color:#fff;border-color:#0d6efd}
+  section.test{margin-top:18px}
+  .q{
+    border:1px solid #e5e7eb;border-radius:14px;padding:12px 14px;margin:12px 0;background:#fff
+  }
+  .q h4{margin:.2rem 0 .4rem;font-size:18px}
+  .options{display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px}
+  .options label{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid #e5e7eb;border-radius:10px;cursor:pointer}
+  .footnote{color:var(--muted);font-size:13px}
+  .table{width:100%;border-collapse:collapse}
+  .table th,.table td{border:1px solid #e5e7eb;padding:8px 10px}
+  .notice{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:10px}
+  details summary{cursor:pointer;font-weight:bold}
+  .hidden{display:none}
+  .score-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;border:1px solid #e5e7eb}
+  .ok{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+  .warn{background:#fffbeb;border-color:#fde68a;color:#92400e}
+  .bad{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+  .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0}
+  .kpi .card{padding:14px}
+  .mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
+  .print-note{font-size:13px;color:var(--muted)}
+  @media (max-width:700px){ .grid-2{grid-template-columns:1fr} .kpi{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1 class="title">TSAT-English (Middle School M1–M3) — Hybrid Form A</h1>
+    <p class="subtitle"><b>Sections:</b> Reading (25) · Use of English (20) · Verbal Mini-Module (10) — <b>Total: 55 marks</b></p>
+    <div class="meta">
+      <span>⏱ Time Allowed: <b>45 minutes</b> (auto-submit)</span>
+      <span>📝 Answer on this page</span>
+      <span>🔄 Autosave: On</span>
+      <span>🎯 CEFR A2 → B1 stretch</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="row">
+          <span class="badge">Student Info (ข้อมูลผู้สอบ)</span>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <div style="flex:1;min-width:220px">
+            <label class="small">Name (ชื่อ)</label>
+            <input id="studentName" type="text" placeholder="e.g., Prasert K. / Nicha P."/>
+          </div>
+          <div style="flex:1;min-width:160px">
+            <label class="small">Class / Room (ห้อง)</label>
+            <input id="studentClass" type="text" placeholder="e.g., M2/3"/>
+          </div>
+          <div style="flex:1;min-width:160px">
+            <label class="small">Student No. (เลขที่)</label>
+            <input id="studentNo" type="text" placeholder="e.g., 21"/>
+          </div>
+        </div>
+        <div class="toolbar">
+          <button class="btn btn-ghost" id="btnSave">💾 Save Progress</button>
+          <button class="btn btn-danger" id="btnClear">♻️ Reset All</button>
+          <span class="print-note">Tip: You can print/save the report as PDF after grading.</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row">
+          <span class="badge">Timer (ส่งอัตโนมัติเมื่อหมดเวลา)</span>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <div class="timer">
+            <span>⏳ Remaining:</span>
+            <b id="timeLeft">45:00</b>
+            <span class="footnote">(auto-submit at 00:00)</span>
+          </div>
+          <div style="width:100%">
+            <div class="progress" aria-label="progress">
+              <div id="progressBar" class="bar" style="width:0%"></div>
+            </div>
+            <div class="row" style="justify-content:space-between">
+              <span class="footnote"><span id="answeredCount">0</span> / <span id="totalCount">50</span> questions answered</span>
+              <span class="footnote">Drafts autosave every 15s</span>
+            </div>
+          </div>
+        </div>
+        <div class="toolbar">
+          <button class="btn btn-accent" id="btnStart">🚀 Start Test</button>
+          <button class="btn btn-ghost" id="btnJumpReading">📚 Go to Reading</button>
+          <button class="btn btn-ghost" id="btnJumpUse">🧩 Use of English</button>
+          <button class="btn btn-ghost" id="btnJumpVerbal">🧠 Verbal</button>
+        </div>
+      </div>
+    </div>
+    <p class="footnote" style="margin-top:10px"><b>คำชี้แจง:</b> แบบทดสอบนี้มี 3 ส่วน ทำในหน้านี้ เลือกคำตอบ A–D หรือพิมพ์คำตอบในช่องว่างตามโจทย์ ห้ามคัดลอกจากผู้อื่น ระบบจะบันทึกคำตอบอัตโนมัติและส่งคำตอบอัตโนมัติเมื่อครบ 45 นาที</p>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="reading" class="active">Section A — Reading (25)</button>
+    <button data-tab="use">Section B — Use of English (20)</button>
+    <button data-tab="verbal">Section C — Verbal (10)</button>
+    <button data-tab="submit">Submit / Report</button>
+  </nav>
+
+  <!-- SECTION A: READING -->
+  <section class="test" id="reading">
+    <div class="card">
+      <h2 style="margin:0">Section A — Reading (25 marks · ~25 minutes)</h2>
+      <p class="footnote">Part 1: Notice & Event Schedule (Q1–Q8) — choose A–D</p>
+      <div class="q">
+        <h4>Sports Day Week — Notice</h4>
+        <div class="row">
+          <div style="flex:1">
+            <div class="notice">
+              <p><b>Registration:</b> <u>Tue 07:20–08:00</u>, PE office (next to Gym).</p>
+              <p><b>Bring:</b> water bottle; <u>closed shoes</u> for all track events.</p>
+              <p><b>House Points:</b> points for participation; <u>extra points</u> for a <u>45-second team highlight video</u> uploaded by <u>Fri 19:00</u> (LMS → Sports Day folder).</p>
+              <p><b>Safety:</b> warm up; follow marshals’ instructions.</p>
+              <p><b>Finals:</b> <u>Fri 14:30</u>, School Field.</p>
+            </div>
+          </div>
+          <div style="flex:1">
+            <table class="table">
+              <thead><tr><th>Day</th><th>Activity</th><th>Notes</th></tr></thead>
+              <tbody>
+                <tr><td>Mon 15:40</td><td>100m & 200m heats (Track A)</td><td>M1–M3 eligible</td></tr>
+                <tr><td>Tue 15:40</td><td>Relay practice (Track B)</td><td>Teams only</td></tr>
+                <tr><td><b>Wed 12:40–13:05</b></td><td>Indoor rules briefing (Main Hall)</td><td>All competitors</td></tr>
+                <tr><td>Thu 15:40</td><td>Equipment check (Gym)</td><td>Spikes inspection</td></tr>
+                <tr><td>Fri 14:30</td><td>Finals & Awards (Field)</td><td>Families welcome</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part 1 Q1-8 -->
+      <div id="q1to8"></div>
+
+      <hr style="margin:18px 0;border:none;border-top:1px dashed #e5e7eb" />
+
+      <p class="footnote">Part 2: Email (Q9–Q15) — choose A–D</p>
+      <div class="q">
+        <h4>Email — Saturday Urban Garden Workshop</h4>
+        <p class="badge">Subject: Saturday Urban Garden Workshop — Volunteers</p>
+        <p><i>Dear students,</i> This <b>Saturday</b> we’ll help the <b>Community Garden</b> plant herbs and vegetables. Please <u>meet at the school gate at 08:00</u>. Wear closed shoes and bring a <u>refillable bottle</u> and a <u>hat</u>. The organizers will provide <u>seedlings, soil, and gloves</u>.</p>
+        <p>You will work <b>in groups of three</b>: one digs, one plants, one records names and locations. After the activity, upload <u>three photos</u> and a <u>150-word reflection</u> to the <b>Service Learning folder</b> by <b>Sunday 19:00</b>.</p>
+        <p>If <u>rain is heavy</u>, the workshop will move to <b>next Saturday</b> at the same time. I’ll confirm any change on <b>Friday 18:30</b> via the <b>LMS announcements</b>.</p>
+        <p><i>Best,</i><br/>Pim, Activities Coordinator</p>
+      </div>
+
+      <!-- Part 2 Q9-15 -->
+      <div id="q9to15"></div>
+
+      <hr style="margin:18px 0;border:none;border-top:1px dashed #e5e7eb" />
+
+      <p class="footnote">Part 3: Matching Headings (Q16–Q20) — choose A–F (2 marks each)</p>
+      <div class="q">
+        <p><b>Headings</b>: A Begin with a clear purpose · B Design simple visual aids · C Practise with a timer · D Use your voice effectively · E Invite short audience questions · F Memorize every word</p>
+        <ol>
+          <li>Before you open your slides, decide the <b>one main message</b> you want your classmates to remember. (…)</li>
+          <li>Rehearse the talk while watching the <b>clock</b>, aiming for 2–3 minutes and leaving space for questions. (…)</li>
+          <li>Vary <b>volume and pace</b>, and pause after key points so listeners can catch up. (…)</li>
+          <li>Use <b>clean, simple visuals</b>—large fonts, a few images, few words per slide. (…)</li>
+          <li>Leave <b>one minute</b> for 2–3 quick questions to check understanding and interest. (…)</li>
+        </ol>
+      </div>
+
+      <!-- Part 3 Q16-20 -->
+      <div id="q16to20"></div>
+    </div>
+  </section>
+
+  <!-- SECTION B: USE OF ENGLISH -->
+  <section class="test hidden" id="use">
+    <div class="card">
+      <h2 style="margin:0">Section B — Use of English (20 marks · ~20 minutes)</h2>
+
+      <p class="footnote">Part 4: Multiple-Choice Cloze (Q21–Q28)</p>
+      <div class="q">
+        <p><b>Organising a Charity Bake Sale</b></p>
+        <p>Our class is organising a bake sale for a local shelter. First, we will ask parents and students which items they (21) __ buy most. The event will be held (22) __ Saturday morning. We need to book the canteen (23) __ advance. We’ll put signs on the doors (24) __ people know where to queue. Prices must be fair, (25) __ we also want to raise money. After the sale, we will transfer the money (26) __ the charity’s bank account. We will send a short survey to learn (27) __ we can improve the next event. Please email us (28) __ any food allergies we should know about.</p>
+      </div>
+      <!-- Part 4 Q21-28 -->
+      <div id="q21to28"></div>
+
+      <hr style="margin:18px 0;border:none;border-top:1px dashed #e5e7eb" />
+
+      <p class="footnote">Part 5: Open Cloze (Q29–Q34) — type ONE word per gap</p>
+      <!-- Part 5 Q29-34 -->
+      <div class="q" id="q29to34">
+        <p>Many students like reading, (29) <input class="mono" type="text" id="q29" size="6" placeholder="____"/> it is not always easy. Keep a short article (30) <input class="mono" type="text" id="q30" size="6" placeholder="____"/> your phone and read while waiting. If you see a new word, (31) <input class="mono" type="text" id="q31" size="6" placeholder="____"/> not look it up immediately. Guess the meaning first, (32) <input class="mono" type="text" id="q32" size="6" placeholder="____"/> check later. You will remember more (33) <input class="mono" type="text" id="q33" size="6" placeholder="____"/> you read in small, regular times. Over a week, these minutes add (34) <input class="mono" type="text" id="q34" size="6" placeholder="____"/> to a whole chapter.</p>
+      </div>
+
+      <hr style="margin:18px 0;border:none;border-top:1px dashed #e5e7eb" />
+
+      <p class="footnote">Part 6: Error Recognition (Q35–Q40) — choose the incorrect part (A–D)</p>
+      <!-- Part 6 Q35-40 -->
+      <div id="q35to40"></div>
+    </div>
+  </section>
+
+  <!-- SECTION C: VERBAL -->
+  <section class="test hidden" id="verbal">
+    <div class="card">
+      <h2 style="margin:0">Section C — Verbal Mini-Module (10 marks · ~10 minutes)</h2>
+
+      <p class="footnote">Part 7: Synonyms (Q41–Q45)</p>
+      <!-- Part 7 Q41-45 -->
+      <div id="q41to45"></div>
+
+      <hr style="margin:18px 0;border:none;border-top:1px dashed #e5e7eb" />
+
+      <p class="footnote">Part 8: Analogies (Q46–Q50)</p>
+      <!-- Part 8 Q46-50 -->
+      <div id="q46to50"></div>
+    </div>
+  </section>
+
+  <!-- SUBMIT -->
+  <section class="test hidden" id="submit">
+    <div class="card">
+      <h2 style="margin:0">Submit & Get Report</h2>
+      <p class="footnote">You can submit anytime. If you don’t, the system will auto-submit when the timer reaches 00:00.</p>
+      <div class="toolbar">
+        <button class="btn btn-accent" id="btnSubmit">✅ Submit Now</button>
+        <button class="btn btn-print hidden" id="btnPrint">🖨️ Print / Save PDF</button>
+        <button class="btn btn-ghost hidden" id="btnReview">🔍 Toggle Detailed Review</button>
+      </div>
+    </div>
+
+    <div id="report" class="card hidden">
+      <h3 style="margin:0 0 8px">Grading Report</h3>
+      <div class="kpi">
+        <div class="card">
+          <div class="footnote">Total Score</div>
+          <div style="font-size:28px"><b id="kpiTotal">— / 55</b></div>
+          <div class="footnote">Grade band: <b id="kpiBand">—</b></div>
+        </div>
+        <div class="card">
+          <div class="footnote">Section Scores</div>
+          <div><span class="score-pill ok">Reading <b id="kpiA">—/25</b></span></div>
+          <div><span class="score-pill ok">Use of English <b id="kpiB">—/20</b></span></div>
+          <div><span class="score-pill ok">Verbal <b id="kpiC">—/10</b></span></div>
+        </div>
+        <div class="card">
+          <div class="footnote">Completion</div>
+          <div style="font-size:28px"><b id="kpiAttempted">— / 50</b></div>
+          <div class="footnote">time used: <b id="kpiTime">—</b></div>
+        </div>
+      </div>
+
+      <h4>Strengths (≥ 80%)</h4>
+      <ul id="strengths"></ul>
+      <h4>Areas to Improve (50–79%)</h4>
+      <ul id="improve"></ul>
+      <h4>Weaknesses (≤ 49%)</h4>
+      <ul id="weaknesses"></ul>
+
+      <h3 style="margin-top:14px">Personalised 3-Month Study Plan (12 weeks)</h3>
+      <p class="footnote">Designed from your results. Focus first on your lowest subskills. Work ~30–45 minutes, 4–5 days/week.</p>
+      <div id="plan" class="q"></div>
+
+      <details id="reviewPanel" class="q hidden">
+        <summary>Detailed Item Review (Correct Answers & Your Responses)</summary>
+        <div id="reviewTable" style="margin-top:10px"></div>
+      </details>
+    </div>
+  </section>
+
+  <footer style="margin-top:20px" class="footnote">
+    <p>© SMBP Practice • Bright mode • Font: Times-style with Thai fallback • All data stored locally in your browser.</p>
+  </footer>
+</div>
+
+<script>
+/* -------------------------
+   CONFIG & ANSWER KEY
+--------------------------*/
+const ANSWERS = {
+  1:'B',2:'D',3:'B',4:'C',5:'D',6:'B',7:'D',8:'B',
+  9:'B',10:'D',11:'B',12:'B',13:'C',14:'B',15:'D',
+  16:'A',17:'C',18:'D',19:'B',20:'E',
+  21:'A',22:'B',23:'B',24:'A',25:'B',26:'A',27:'C',28:'C',
+  29:'but',30:'on',31:'do',32:'then',33:'if',34:'up',
+  35:'B',36:'B',37:'A',38:'B',39:'A',40:'A',
+  41:'C',42:'B',43:'B',44:'A',45:'B',
+  46:'B',47:'A',48:'A',49:'B',50:'B'
+};
+
+// weights: Q16–20 are 2 marks each, others 1
+function weightOf(q){
+  return (q>=16 && q<=20) ? 2 : 1;
+}
+
+// subskill mapping
+const SUBSKILL = {
+  // Reading
+  1:'Reading: Notice/Schedule',2:'Reading: Notice/Schedule',3:'Reading: Notice/Schedule',
+  4:'Reading: Notice/Schedule',5:'Reading: Notice/Schedule',6:'Reading: Notice/Schedule',
+  7:'Reading: Notice/Schedule',8:'Reading: Notice/Schedule',
+  9:'Reading: Email',10:'Reading: Email',11:'Reading: Email',12:'Reading: Email',
+  13:'Reading: Email',14:'Reading: Email',15:'Reading: Email',
+  16:'Reading: Headings',17:'Reading: Headings',18:'Reading: Headings',19:'Reading: Headings',20:'Reading: Headings',
+  // Use of English
+  21:'Grammar/Vocab: MC Cloze',22:'Grammar/Vocab: MC Cloze',23:'Grammar/Vocab: MC Cloze',
+  24:'Grammar/Vocab: MC Cloze',25:'Grammar/Vocab: MC Cloze',26:'Grammar/Vocab: MC Cloze',
+  27:'Grammar/Vocab: MC Cloze',28:'Grammar/Vocab: MC Cloze',
+  29:'Grammar: Open Cloze',30:'Grammar: Open Cloze',31:'Grammar: Open Cloze',
+  32:'Grammar: Open Cloze',33:'Grammar: Open Cloze',34:'Grammar: Open Cloze',
+  35:'Grammar: Error Recognition',36:'Grammar: Error Recognition',37:'Grammar: Error Recognition',
+  38:'Grammar: Error Recognition',39:'Grammar: Error Recognition',40:'Grammar: Error Recognition',
+  // Verbal
+  41:'Verbal: Synonyms',42:'Verbal: Synonyms',43:'Verbal: Synonyms',44:'Verbal: Synonyms',45:'Verbal: Synonyms',
+  46:'Verbal: Analogies',47:'Verbal: Analogies',48:'Verbal: Analogies',49:'Verbal: Analogies',50:'Verbal: Analogies'
+};
+
+// advice per subskill
+const ADVICE = {
+  'Reading: Notice/Schedule': 'Practise skimming notices & timetables; underline time, place, who/what. Do 2 school-style notices daily; explain in Thai/English.',
+  'Reading: Email': 'Find sender, request, deadline, attachments. Summarise each email in 2 sentences; highlight must-do actions.',
+  'Reading: Headings': 'Read first/last sentence for main idea; match keywords (purpose, visuals, voice, questions).',
+  'Grammar/Vocab: MC Cloze': 'Review function words (prepositions, conjunctions, pronouns) and collocations. Build a cloze notebook.',
+  'Grammar: Open Cloze': 'Drill high-frequency links: but/so/if/then/up/on/in/of. Write mini cloze of 6 gaps daily.',
+  'Grammar: Error Recognition': 'Scan for verb forms, prepositions, word order (to not ➜ not to), agreement (is ➜ are).',
+  'Verbal: Synonyms': 'Grow Tier-2 vocabulary. Make 10 synonym flashcards/day with example sentence.',
+  'Verbal: Analogies': 'Practise relationship types (part–whole, place–worker, cause–effect, opposite). Explain the link aloud.'
+};
+
+// sections and totals
+const SECTION_RANGE = {
+  A:[1,20],  // Reading
+  B:[21,40], // Use of English
+  C:[41,50]  // Verbal
+};
+const TOTAL_QUESTIONS = 50;
+
+// timer (45 min)
+const START_SECONDS = 45*60; // 2700
+let secondsLeft = START_SECONDS;
+let started = false;
+let tickHandle = null;
+let submitted = false;
+
+// DOM helpers
+const $ = sel => document.querySelector(sel);
+const $$ = sel => Array.from(document.querySelectorAll(sel));
+
+// Build question blocks
+function buildMC(id, prompt, options){
+  const wrap = document.createElement('div');
+  wrap.className='q';
+  wrap.innerHTML = `<h4>Q${id}. ${prompt}</h4>`;
+  const opts = document.createElement('div'); opts.className='options';
+  options.forEach((txt, idx)=>{
+    const letter = String.fromCharCode(65+idx); // A-D
+    const inputId = `q${id}_${letter}`;
+    const lab = document.createElement('label');
+    lab.innerHTML = `<input type="radio" name="q${id}" id="${inputId}" value="${letter}" /> <b>${letter}</b>) <span>${txt}</span>`;
+    opts.appendChild(lab);
+  });
+  wrap.appendChild(opts);
+  return wrap;
+}
+function buildMatch(id, prompt){
+  const wrap = document.createElement('div');
+  wrap.className='q';
+  wrap.innerHTML = `<h4>Q${id}. ${prompt}</h4>
+    <div class="row"><label class="small">Choose A–F</label>
+    <select id="q${id}">
+      <option value="">—</option>
+      <option>A</option><option>B</option><option>C</option>
+      <option>D</option><option>E</option><option>F</option>
+    </select></div>`;
+  return wrap;
+}
+function buildErrorRecognition(id, sentenceParts){
+  const wrap = document.createElement('div');
+  wrap.className='q';
+  wrap.innerHTML = `<h4>Q${id}. Which part is incorrect?</h4>
+    <p>${sentenceParts.map((t,i)=>`<b>${String.fromCharCode(65+i)}</b> ${t}`).join('  ·  ')}</p>`;
+  const opts = document.createElement('div'); opts.className='options';
+  ['A','B','C','D'].forEach(letter=>{
+    const lab = document.createElement('label');
+    lab.innerHTML = `<input type="radio" name="q${id}" value="${letter}" /> <b>${letter}</b>`;
+    opts.appendChild(lab);
+  });
+  wrap.appendChild(opts);
+  return wrap;
+}
+
+// Populate Q1–8 (Reading—Notice)
+const q1to8 = [
+  ["When is registration available?", ["Mon 07:20–08:00","Tue 07:20–08:00","Thu 15:00–15:40","Fri 14:30–15:10"]],
+  ["Which item is required for safety?", ["sandals","cap","gloves","closed shoes"]],
+  ["What earns extra House points?", ["attending Wednesday briefing","submitting a 45-second video","wearing a team jacket","cheering at finals"]],
+  ["Which is the midday event?", ["Mon heats","Thu equipment check","Wed rules briefing","Fri finals"]],
+  ["Where are the finals held?", ["Gym","Main Hall","Track A","School Field"]],
+  ["“LMS” is mentioned for…", ["entry tickets","video upload","uniform collection","medical check"]],
+  ["Who may enter Monday heats?", ["M1 only","M2 only","M3 only","M1–M3"]],
+  ["The PE office is next to…", ["Field","Gym","Canteen","Library"]]
+];
+const c1 = document.getElementById('q1to8');
+q1to8.forEach((q,i)=> c1.appendChild(buildMC(i+1, q[0], q[1])));
+
+// Populate Q9–15 (Reading—Email)
+const q9to15 = [
+  ["Meeting time and place?", ["07:30 at canteen","08:00 at school gate","08:30 at garden","09:00 at bus stop"]],
+  ["Which item should students bring?", ["umbrella","lunchbox","gloves","hat"]],
+  ["What will organizers provide?", ["transport","seedlings and soil","snacks","posters"]],
+  ["Students work in groups of…", ["two","three","four","five"]],
+  ["Submission requires…", ["a slideshow","a poster","three photos + 150-word reflection","a 1-minute video"]],
+  ["Deadline for uploads?", ["Friday 19:00","Sunday 19:00","Saturday 19:00","Monday 19:00"]],
+  ["If it rains hard, the workshop will be…", ["cancelled","moved to Sunday","done indoors","moved to next Saturday"]]
+];
+const c2 = document.getElementById('q9to15');
+q9to15.forEach((q,i)=> c2.appendChild(buildMC(i+9, q[0], q[1])));
+
+// Populate Q16–20 (Headings A–F)
+const c3 = document.getElementById('q16to20');
+[
+  "Paragraph 1 heading is…",
+  "Paragraph 2 heading is…",
+  "Paragraph 3 heading is…",
+  "Paragraph 4 heading is…",
+  "Paragraph 5 heading is…"
+].forEach((p, idx)=> c3.appendChild(buildMatch(16+idx, p)));
+
+// Part 4 Q21–28 MC Cloze
+const q21to28 = [
+  ["(21) — which items they __ buy most.", ["would","should","can","will to"]],
+  ["(22) — held __ Saturday morning.", ["in","on","at","for"]],
+  ["(23) — book the canteen __ advance.", ["on","in","at","by"]],
+  ["(24) — put signs … __ people know …", ["so","because","although","unless"]],
+  ["(25) — must be fair, __ we also want …", ["because","but","so","and"]],
+  ["(26) — transfer the money __ the charity …", ["to","at","into","for"]],
+  ["(27) — to learn __ we can improve …", ["what","which","how","where"]],
+  ["(28) — email us __ any food allergies …", ["to","with","about","for"]]
+];
+const c4 = document.getElementById('q21to28');
+q21to28.forEach((q,i)=> c4.appendChild(buildMC(21+i, q[0], q[1])));
+
+// Part 6 Q35–40 Error Recognition
+const errorQs = [
+  [35, ["must","brings","to the exam","please"]],
+  [36, ["to return","in","Friday afternoon","4:00"]],
+  [37, ["to not","for","practice","tomorrow morning"]],
+  [38, ["been","last","was","amazing"]],
+  [39, ["that","submit","by","today"]],
+  [40, ["is","waiting","the","now"]],
+];
+const c6 = document.getElementById('q35to40');
+errorQs.forEach(([id, parts])=> c6.appendChild(buildErrorRecognition(id, parts)));
+
+// Part 7 Q41–45 Synonyms
+const q41to45 = [
+  ["EAGER", ["patient","willing","keen","tired"]],
+  ["FRAGILE", ["strong","delicate","heavy","common"]],
+  ["EXPAND", ["reduce","grow","fix","limit"]],
+  ["CAUTIOUS", ["careful","noisy","angry","brave"]],
+  ["PURCHASE", ["borrow","buy","build","bring"]],
+];
+const c7 = document.getElementById('q41to45');
+q41to45.forEach((q,i)=> c7.appendChild(buildMC(41+i, q[0], q[1])));
+
+// Part 8 Q46–50 Analogies
+const q46to50 = [
+  ["KEY : LOCK :: PASSWORD : __", ["computer","account","door","keyboard"]],
+  ["CHEF : KITCHEN :: TEACHER : __", ["classroom","chalk","student","book"]],
+  ["PUPIL : EYE :: PETAL : __", ["flower","leaf","stem","root"]],
+  ["TIMID : BOLD :: WEAK : __", ["fragile","strong","light","small"]],
+  ["WINTER : COLD :: SUMMER : __", ["sunny","hot","holiday","rainy"]],
+];
+const c8 = document.getElementById('q46to50');
+q46to50.forEach((q,i)=> c8.appendChild(buildMC(46+i, q[0], q[1])));
+
+// answered counter
+function getResponse(q){
+  const elInput = document.getElementById('q'+q);
+  if(elInput){ // select or text
+    return elInput.value || "";
+  }
+  // radios
+  const radios = $$('input[name="q'+q+'"]');
+  const checked = radios.find(r=>r.checked);
+  return checked ? checked.value : "";
+}
+function setResponse(q,val){
+  const elInput = document.getElementById('q'+q);
+  if(elInput){
+    elInput.value = val || "";
+    return;
+  }
+  const radios = $$('input[name="q'+q+'"]');
+  radios.forEach(r=> r.checked = (r.value===val));
+}
+function countAnswered(){
+  let n=0;
+  for(let q=1;q<=TOTAL_QUESTIONS;q++){
+    const v = getResponse(q);
+    if(v && v.trim()!=="") n++;
+  }
+  return n;
+}
+function updateProgress(){
+  const n = countAnswered();
+  $('#answeredCount').textContent = n;
+  const pct = Math.round(n/TOTAL_QUESTIONS*100);
+  $('#progressBar').style.width = pct+'%';
+}
+
+// timer + autosave
+function fmtTime(s){
+  const m = Math.floor(s/60), ss=('0'+(s%60)).slice(-2);
+  return `${m}:${ss}`;
+}
+function startTimer(){
+  if(started) return;
+  started = true;
+  const storedLeft = Number(localStorage.getItem('tsat_timeLeft'));
+  if(storedLeft && storedLeft>0) secondsLeft = storedLeft;
+  tickHandle = setInterval(()=>{
+    if(submitted){ clearInterval(tickHandle); return; }
+    secondsLeft--;
+    if(secondsLeft<0){ secondsLeft = 0; }
+    $('#timeLeft').textContent = fmtTime(secondsLeft);
+    localStorage.setItem('tsat_timeLeft', String(secondsLeft));
+    if(secondsLeft===0){
+      autoSubmit();
+    }
+  }, 1000);
+}
+
+function autoSubmit(){
+  if(submitted) return;
+  submitted = true;
+  gradeAndReport(true);
+}
+
+function saveProgress(){
+  const obj = {
+    name: $('#studentName').value,
+    cls: $('#studentClass').value,
+    no: $('#studentNo').value,
+    answers:{}
+  };
+  for(let q=1;q<=TOTAL_QUESTIONS;q++){
+    obj.answers['q'+q] = getResponse(q);
+  }
+  localStorage.setItem('tsat_formA', JSON.stringify(obj));
+}
+function loadProgress(){
+  const raw = localStorage.getItem('tsat_formA');
+  if(!raw) return;
+  try{
+    const obj = JSON.parse(raw);
+    $('#studentName').value = obj.name||"";
+    $('#studentClass').value = obj.cls||"";
+    $('#studentNo').value = obj.no||"";
+    for(let q=1;q<=TOTAL_QUESTIONS;q++){
+      setResponse(q, obj.answers?.['q'+q] || "");
+    }
+    updateProgress();
+  }catch(e){}
+}
+function clearAll(){
+  if(!confirm('Clear all answers and timer?')) return;
+  localStorage.removeItem('tsat_formA');
+  localStorage.removeItem('tsat_timeLeft');
+  location.reload();
+}
+
+// grading
+function normaliseCloze(s){
+  return (s||"").toLowerCase().replace(/[^a-z]/g,'').trim();
+}
+function gradeAndReport(auto=false){
+  // lock inputs
+  submitted = true;
+  $$('input, select, textarea, button.btn-ghost, button.btn-accent').forEach(el=>{
+    if(!el.id?.startsWith('btnPrint') && !el.id?.startsWith('btnReview')) el.disabled = true;
+  });
+  if(tickHandle) clearInterval(tickHandle);
+
+  // compute
+  let total = 0, attempted = 0;
+  let secA=0, secB=0, secC=0;
+  const perSubskill = {}; // { skill: {score, max} }
+  const reviewRows = [];
+  for(let q=1;q<=TOTAL_QUESTIONS;q++){
+    let resp = getResponse(q);
+    const key = ANSWERS[q];
+    const w = weightOf(q);
+    const sect = q<=20?'A':(q<=40?'B':'C');
+
+    // normalise for open cloze (29–34)
+    let correct = false;
+    if(q>=29 && q<=34){
+      correct = normaliseCloze(resp) === key;
+    }else{
+      correct = (resp||"").toUpperCase() === key;
+    }
+
+    if((resp||"").trim()!=="") attempted++;
+    if(correct) total += w;
+    if(sect==='A') secA += correct ? w : 0;
+    else if(sect==='B') secB += correct ? w : 0;
+    else secC += correct ? w : 0;
+
+    const skill = SUBSKILL[q];
+    perSubskill[skill] ??= {score:0, max:0};
+    perSubskill[skill].max += w;
+    if(correct) perSubskill[skill].score += w;
+
+    reviewRows.push({q, resp:(resp||"")||"—", correct:key, w, correctFlag:correct});
+  }
+
+  // bands
+  const pct = Math.round(total/55*100);
+  let band = 'Developing';
+  if(pct>=85) band = 'Excellent';
+  else if(pct>=70) band = 'Proficient';
+  else if(pct>=55) band = 'Approaching';
+  else band = 'Developing';
+
+  // write KPIs
+  $('#kpiTotal').textContent = `${total} / 55 (${pct}%)`;
+  $('#kpiBand').textContent = band;
+  $('#kpiA').textContent = `${secA} / 25`;
+  $('#kpiB').textContent = `${secB} / 20`;
+  $('#kpiC').textContent = `${secC} / 10`;
+  $('#kpiAttempted').textContent = `${attempted} / ${TOTAL_QUESTIONS}`;
+  const used = START_SECONDS - secondsLeft;
+  $('#kpiTime').textContent = `${Math.floor(used/60)}m ${('0'+(used%60)).slice(-2)}s`;
+
+  // strengths/weaknesses lists
+  const strengthUL = $('#strengths'); strengthUL.innerHTML='';
+  const improveUL = $('#improve'); improveUL.innerHTML='';
+  const weakUL = $('#weaknesses'); weakUL.innerHTML='';
+  const subskillsSorted = Object.entries(perSubskill).map(([k,v])=>{
+    return {skill:k, score:v.score, max:v.max, pct: Math.round(v.score/v.max*100)};
+  }).sort((a,b)=> a.pct - b.pct);
+
+  subskillsSorted.forEach(s=>{
+    const li = document.createElement('li');
+    li.textContent = `${s.skill}: ${s.score}/${s.max} (${s.pct}%)`;
+    if(s.pct>=80) strengthUL.appendChild(li);
+    else if(s.pct>=50) improveUL.appendChild(li);
+    else weakUL.appendChild(li);
+  });
+
+  // build plan (12 weeks)
+  const plan = $('#plan');
+  plan.innerHTML='';
+  // pick top 2 weakest skills
+  const focus = subskillsSorted.slice(0,2).map(s=>s.skill);
+  const fallback = ['Grammar: Open Cloze','Reading: Headings','Grammar: Error Recognition','Reading: Email','Verbal: Synonyms','Verbal: Analogies','Grammar/Vocab: MC Cloze','Reading: Notice/Schedule'];
+  while(focus.length<2){
+    const add = fallback.find(f=>!focus.includes(f));
+    if(add) focus.push(add); else break;
+  }
+  const months = [
+    {title:'Month 1 (Weeks 1–4): Build Foundations', tasks:[
+      `${focus[0]} — drill basics 4×/week (30–40 min): ${ADVICE[focus[0]]||'Targeted practice.'}`,
+      `${focus[1]} — rotate 3×/week: ${ADVICE[focus[1]]||'Targeted practice.'}`,
+      'Vocabulary spiral review: 10 new words/day with example sentences.',
+      'Weekend: 1 mini mock (Reading 2 passages + Use of English 1 set).'
+    ]},
+    {title:'Month 2 (Weeks 5–8): Speed + Accuracy', tasks:[
+      `${focus[0]} — timed sets (2–3 short sets per session); track errors in a log.`,
+      'Reading: 3 notices/emails/day (skim → scan → answer in 6–8 min).',
+      'Grammar lab: function words (but/so/if/then/on/in/to/of) in sentences of your own.',
+      'Weekend: 1 full mock (55 minutes). Analyse mistakes immediately.'
+    ]},
+    {title:'Month 3 (Weeks 9–12): Exam Readiness', tasks:[
+      'Alternate full mocks & targeted drills; aim ≥ 80% on subskills.',
+      'Error journal → redo hardest 30 items; explain why each correct option is correct.',
+      'Verbal polish: 15 synonym pairs + 10 analogies each week.',
+      'Final week: 2 dress-rehearsal mocks, sleep well, light review only.'
+    ]}
+  ];
+  months.forEach((m,idx)=>{
+    const box = document.createElement('div');
+    box.className='notice';
+    box.innerHTML = `<b>${m.title}</b><ol style="margin-top:6px">${m.tasks.map(t=>`<li>${t}</li>`).join('')}</ol>`;
+    plan.appendChild(box);
+  });
+
+  // build review table
+  const rev = $('#reviewTable');
+  const tbl = document.createElement('table');
+  tbl.className='table';
+  tbl.innerHTML = `<thead><tr><th>#</th><th>Your Answer</th><th>Correct</th><th>Marks</th><th>Subskill</th></tr></thead>`;
+  const tb = document.createElement('tbody');
+  reviewRows.forEach(r=>{
+    const tr = document.createElement('tr');
+    const mark = r.correctFlag ? r.w : 0;
+    tr.innerHTML = `<td><b>${r.q}</b></td>
+                    <td>${r.resp}</td>
+                    <td>${r.correct}</td>
+                    <td>${mark} / ${r.w}</td>
+                    <td>${SUBSKILL[r.q]}</td>`;
+    tb.appendChild(tr);
+  });
+  tbl.appendChild(tb);
+  rev.innerHTML='';
+  rev.appendChild(tbl);
+
+  // show report
+  $('#report').classList.remove('hidden');
+  $('#btnPrint').classList.remove('hidden');
+  $('#btnReview').classList.remove('hidden');
+
+  // expand submit tab
+  activateTab('submit');
+
+  // keep a final snapshot
+  saveProgress();
+}
+
+// tabs
+function activateTab(id){
+  $$('nav.tabs button').forEach(b=> b.classList.toggle('active', b.dataset.tab===id));
+  ['reading','use','verbal','submit'].forEach(sec=>{
+    const el = document.getElementById(sec);
+    if(el) el.classList.toggle('hidden', sec!==id);
+  });
+}
+
+// events
+$('#btnStart').addEventListener('click', startTimer);
+$('#btnJumpReading').addEventListener('click', ()=> activateTab('reading'));
+$('#btnJumpUse').addEventListener('click', ()=> activateTab('use'));
+$('#btnJumpVerbal').addEventListener('click', ()=> activateTab('verbal'));
+$('#btnSubmit').addEventListener('click', ()=>{ if(!submitted) gradeAndReport(false); });
+$('#btnPrint').addEventListener('click', ()=> window.print());
+$('#btnReview').addEventListener('click', ()=>{
+  $('#reviewPanel').classList.toggle('hidden');
+});
+$('#btnSave').addEventListener('click', saveProgress);
+$('#btnClear').addEventListener('click', clearAll);
+
+// update progress when changes
+document.addEventListener('change', (e)=>{
+  if(e.target.matches('input,select,textarea')){
+    updateProgress();
+  }
+});
+
+// autosave every 15s
+setInterval(()=>{ if(!submitted) saveProgress(); }, 15000);
+
+// init
+(function init(){
+  $('#totalCount').textContent = TOTAL_QUESTIONS;
+  $('#timeLeft').textContent = fmtTime(secondsLeft);
+  loadProgress();
+  updateProgress();
+  // restore timer display if previously started
+  const storedLeft = Number(localStorage.getItem('tsat_timeLeft'));
+  if(storedLeft && storedLeft>0 && storedLeft<START_SECONDS){
+    secondsLeft = storedLeft; $('#timeLeft').textContent = fmtTime(secondsLeft);
+  }
+})();
+</script>
+</body>
+</html>
